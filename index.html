@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智艄方舟 OS · Windows 下载</title>
+<meta name="description" content="智艄方舟 OS Windows 下载页：下载下载器，自动从 GitHub 拉取最新版本并安装。本地规范文档检索、PPT 展播、演示台与本地决策模型。">
+<link rel="icon" href="assets/zsfz-logo.png">
+<style>
+:root{
+  --navy:#0E3A8A;
+  --navy-d:#0B2F73;
+  --blue:#22B8E8;
+  --ice:#EAF4FF;
+  --white:#FFFFFF;
+  --ink:#16294A;
+  --ink-2:#33486B;
+  --muted:#5B6F8F;
+  --line:#D3E2F4;
+  --ok:#18B26B;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+h1,h2,h3,p{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* 顶栏 */
+.site-head{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-name{font-size:18px;font-weight:600;color:#fff}
+.brand-slogan{font-size:12px;font-weight:400;color:#9FD8F5}
+.head-nav{display:flex;align-items:center;gap:24px;font-size:14px}
+.head-nav a{color:#CDE8FA}
+.head-nav a:hover{color:#fff}
+.head-nav .btn-top{background:var(--blue);color:#0B2A5C;font-weight:600;padding:8px 16px;border-radius:12px}
+.head-nav .btn-top:hover{background:#fff;color:var(--navy)}
+
+/* 首屏 */
+.hero{background:var(--ice);padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.ver-line{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vdot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.hero h1{margin:0 0 16px;font-size:44px;line-height:1.2;font-weight:700;color:var(--navy);letter-spacing:-0.01em}
+.lead{margin:0 0 28px;font-size:18px;line-height:1.65;color:var(--ink-2);max-width:30em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:1px solid transparent;font-size:16px;font-weight:600;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-d)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.cta-note{margin:0;font-size:12px;color:var(--muted)}
+
+/* 首屏右侧：控制台窗口示意（真实界面文字，非截图） */
+.win{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(14,58,138,.06),0 24px 48px rgba(14,58,138,.10)}
+.win-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--navy);color:#fff;font-size:12px}
+.win-bar b{font-size:14px;font-weight:600}
+.win-addr{color:#9FD8F5;font-variant-numeric:tabular-nums}
+.win-body{padding:16px}
+.win-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#F7FBFF}
+.tile-k{display:block;font-size:12px;color:var(--muted)}
+.tile-v{display:block;font-size:22px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile-v small{font-size:12px;font-weight:400;color:var(--muted);margin-left:4px}
+.win-rows{display:flex;flex-direction:column;gap:8px}
+.wrow{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.wrow-n{font-size:12px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.wrow-t{flex:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow-tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.win-foot{display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wf-r{display:inline-flex;align-items:center;gap:8px}
+.okdot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+/* 区块 */
+.section{padding:72px 0}
+.section h2{margin:0 0 32px;font-size:28px;line-height:1.3;font-weight:700;color:var(--navy)}
+
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff}
+.step-n{display:block;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.step h3{margin:0 0 8px;font-size:18px;font-weight:600;color:var(--navy)}
+.step p{margin:0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.step a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+
+.features{background:var(--ice)}
+.feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.feat{display:flex;gap:16px;padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.feat-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--ice);color:var(--navy);display:flex;align-items:center;justify-content:center}
+.feat-ic svg{width:24px;height:24px}
+.feat h3{margin:0 0 8px;font-size:18px;font-weight:600;color:var(--navy)}
+.feat p{margin:0;font-size:14px;color:var(--muted)}
+
+.ver-card{border:1px solid var(--line);border-radius:20px;padding:8px 28px;background:#fff}
+.vrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.vrow:last-child{border-bottom:0}
+.vrow dt{color:var(--muted)}
+.vrow dd{margin:0;color:var(--ink)}
+.vrow a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.vrow code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--ice);border-radius:8px;padding:4px 8px;word-break:break-all}
+
+.foot{border-top:1px solid var(--line);padding:24px 0;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot-links{display:flex;gap:16px}
+.foot-links a:hover{color:var(--navy)}
+
+/* 滚动淡入 */
+.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+
+@media (max-width: 920px){
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:32px}
+  .hero h1{font-size:36px}
+  .step-grid{grid-template-columns:minmax(0,1fr)}
+  .feat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 720px){
+  .head-nav{gap:16px}
+  .head-nav a:not(.btn-top){display:none}
+  .hero{padding:48px 0 56px}
+  .section{padding:56px 0}
+  .vrow{grid-template-columns:96px minmax(0,1fr);gap:12px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="智艄方舟 OS 首页">
+      <img src="assets/zsfz-logo.png" width="40" height="40" alt="智艄方舟 LOGO">
+      <span class="brand-txt">
+        <span class="brand-name">智艄方舟 OS</span>
+        <span class="brand-slogan">ZhiShao Ark</span>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="页面导航">
+      <a href="#steps">安装步骤</a>
+      <a href="#features">功能</a>
+      <a href="#version">版本信息</a>
+      <a class="btn-top" href="https://github.com/MXgongyin123/zsfz-os-releases/releases/latest/download/ZhiShaoArkOS-Downloader.exe">下载下载器</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="ver-line"><span class="vdot"></span><span>最新版本 <b data-ver>v1.8.10</b></span><span>·</span><span data-date>2026-12-18</span></p>
+        <h1>智艄方舟 OS</h1>
+        <p class="lead">本地规范文档、PPT 展播、原型演示和本地决策模型，收在一个 Windows 单文件控制台里。装上就能离线用。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/MXgongyin123/zsfz-os-releases/releases/latest/download/ZhiShaoArkOS-Downloader.exe">下载 Windows 下载器</a>
+          <a class="btn btn-ghost" href="https://github.com/MXgongyin123/zsfz-os-releases/releases/latest/download/ZhiShaoArkOS-Setup.exe"><span>直接下载安装包（<b data-size>15.2 MB</b>）</span></a>
+        </div>
+        <p class="cta-note">Windows 10 / 11（x64）· 按当前用户安装，不需要管理员权限 · 下载器约 140 KB</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="win">
+          <div class="win-bar"><b>智艄方舟 OS</b><span class="win-addr">127.0.0.1:8790</span></div>
+          <div class="win-body">
+            <div class="win-tiles">
+              <div class="tile"><span class="tile-k">规范文档</span><span class="tile-v">704<small>篇</small></span></div>
+              <div class="tile"><span class="tile-k">PPT 展播</span><span class="tile-v">36<small>份</small></span></div>
+              <div class="tile"><span class="tile-k">演示台</span><span class="tile-v">1<small>个</small></span></div>
+              <div class="tile"><span class="tile-k">GitHub 代码</span><span class="tile-v">10<small>次配额</small></span></div>
+            </div>
+            <div class="win-rows">
+              <div class="wrow"><span class="wrow-n">01</span><span class="wrow-t">本周 GitHub · 热榜与代码检索</span><span class="wrow-tag">Python</span></div>
+              <div class="wrow"><span class="wrow-n">02</span><span class="wrow-t">桌面交互 · 本地资料夹三栏浏览</span><span class="wrow-tag">预览</span></div>
+              <div class="wrow"><span class="wrow-n">03</span><span class="wrow-t">演示台 · 原型热区与录屏跳转</span><span class="wrow-tag">热区</span></div>
+            </div>
+          </div>
+          <div class="win-foot">
+            <span>127.0.0.1 · v1.8.10</span>
+            <span class="wf-r"><i class="okdot"></i>QwenJev 就绪</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap">
+      <h2>三步装好</h2>
+      <div class="step-grid reveal">
+        <article class="step">
+          <span class="step-n">01</span>
+          <h3>下载下载器</h3>
+          <p>点上面的按钮拿到 <b>ZhiShaoArkOS-Downloader.exe</b>，大约 140 KB。</p>
+        </article>
+        <article class="step">
+          <span class="step-n">02</span>
+          <h3>双击运行</h3>
+          <p>下载器向 GitHub 查询最新版本，显示版本号和安装包大小。</p>
+        </article>
+        <article class="step">
+          <span class="step-n">03</span>
+          <h3>自动安装并启动</h3>
+          <p>点「下载并安装」：带进度下载安装包，静默装好，自动打开控制台。也可以<a href="https://github.com/MXgongyin123/zsfz-os-releases/releases/latest/download/ZhiShaoArkOS-Setup.exe">直接下载安装包</a>手动安装。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features" id="features">
+    <div class="wrap">
+      <h2>装好之后</h2>
+      <div class="feat-grid reveal">
+        <article class="feat">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h6M10 16h6"/></svg></span>
+          <div>
+            <h3>规范文档 · 本地检索</h3>
+            <p>把规范文档目录交给它建索引，中文二元切词加 BM25 检索；704 篇文档按关键词和短语定位，点开即读。</p>
+          </div>
+        </article>
+        <article class="feat">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>
+          <div>
+            <h3>PPT 展播 · 轻量放映</h3>
+            <p>不装 Office 也能直接读 pptx 结构放映；装了 Office 或 WPS 时，可以导出原像素的页面图。</p>
+          </div>
+        </article>
+        <article class="feat">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M9 10h12"/></svg></span>
+          <div>
+            <h3>桌面交互 · 演示台</h3>
+            <p>本地资料夹三栏浏览、快速预览和右键操作；原型演示台支持热区跳转与截图标注。</p>
+          </div>
+        </article>
+        <article class="feat">
+          <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+          <div>
+            <h3>本地模型 · 离线决策</h3>
+            <p>启动自动拉起白名单本地小模型；QwenJev（Qwen3.5-4B，4bit）用单次前向给选项打分，显存约 3.1 GB。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="version">
+    <div class="wrap">
+      <h2>版本与安装</h2>
+      <dl class="ver-card reveal">
+        <div class="vrow"><dt>最新版本</dt><dd><b data-ver>v1.8.10</b></dd></div>
+        <div class="vrow"><dt>发布日期</dt><dd data-date>2026-12-18</dd></div>
+        <div class="vrow"><dt>安装包</dt><dd><span data-size>15.2 MB</span> · <a href="https://github.com/MXgongyin123/zsfz-os-releases/releases/latest/download/ZhiShaoArkOS-Setup.exe">ZhiShaoArkOS-Setup.exe</a></dd></div>
+        <div class="vrow"><dt>下载器</dt><dd>约 140 KB · <a href="https://github.com/MXgongyin123/zsfz-os-releases/releases/latest/download/ZhiShaoArkOS-Downloader.exe">ZhiShaoArkOS-Downloader.exe</a></dd></div>
+        <div class="vrow"><dt>支持系统</dt><dd>Windows 10 / 11（x64）</dd></div>
+        <div class="vrow"><dt>安装位置</dt><dd><code>%LOCALAPPDATA%\Programs\智艄方舟OS</code></dd></div>
+        <div class="vrow"><dt>卸载</dt><dd>设置 → 应用 → 智艄方舟 OS → 卸载（保留 data 里的用户数据）</dd></div>
+        <div class="vrow"><dt>静默安装</dt><dd><code>ZhiShaoArkOS-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART</code></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 智艄方舟 · ZhiShao Ark</p>
+    <p class="foot-links">
+      <a href="https://github.com/MXgongyin123/zsfz-os-releases/releases">GitHub Releases</a>
+      <a href="https://github.com/MXgongyin123/zsfz-os-releases">下载仓库</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+  // 同步最新 Release 的版本号 / 日期 / 安装包大小（拿不到就保留页面上的默认文字）
+  if (window.fetch) {
+    fetch('https://api.github.com/repos/MXgongyin123/zsfz-os-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (rel) {
+        if (rel.tag_name) document.querySelectorAll('[data-ver]').forEach(function (el) { el.textContent = rel.tag_name; });
+        var d = (rel.published_at || '').slice(0, 10);
+        if (d) document.querySelectorAll('[data-date]').forEach(function (el) { el.textContent = d; });
+        var a = (rel.assets || []).filter(function (x) { return x.name.indexOf('ZhiShaoArkOS-Setup') === 0; })[0];
+        if (a && a.size) document.querySelectorAll('[data-size]').forEach(function (el) { el.textContent = (a.size / 1000000).toFixed(1) + ' MB'; });
+      })
+      .catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
